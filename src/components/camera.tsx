@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import Button from '@/components/button';
@@ -9,7 +8,6 @@ type props = {
 
 export default function QrScanner({confirm}: props) {
   const [permission, requestPermission] = useCameraPermissions();
-  const [scannedData, setScannedData] = useState<string | null>(null);
 
   if (!permission) return <View />;
 
@@ -32,7 +30,7 @@ export default function QrScanner({confirm}: props) {
         style={StyleSheet.absoluteFill}
         facing="back"
         barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
-        onBarcodeScanned={scannedData ? undefined : handleBarcodeScanned}
+        onBarcodeScanned={handleBarcodeScanned}
       />
     </View>
   );
