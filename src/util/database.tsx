@@ -10,8 +10,17 @@ export async function checkUniqueUsername(username: string) {
 }
 
 export async function authenticateUser(username: string, password: string) {
-    const result = await axios.get(BASE_URL + PATH + 'authenticate/' + username + '/' + password)
-    return result.data.valid
+    try {
+        const result = await axios.get(BASE_URL + PATH + 'authenticate/' + username + '/' + password)
+        return result.data.valid
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+            if (error.response?.status === 404) {
+                return false
+            }
+        }
+        console.log(error)
+    }
 }
 
 export async function boxExists(id: string) {
@@ -25,6 +34,7 @@ export async function getItemsFromBox(id: string) {
 }
 
 export async function getUser(name: string, pass: string) {
+    console.log(BASE_URL + PATH + 'get-user/' + name + '/' + pass)
     const result = await axios.get(BASE_URL + PATH + 'get-user/' + name + '/' + pass)
     return {id: result.data.user_id, name: result.data.user_name}
 }
