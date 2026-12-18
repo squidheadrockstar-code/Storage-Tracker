@@ -23,8 +23,7 @@ export default function QrScanner({confirm}: props) {
   }
 
   const handleBarcodeScanned = ({ data }: BarcodeScanningResult) => {
-    if (scannedData) return;
-    setScannedData(data);
+    confirm(data)
   };
 
   return (
@@ -35,15 +34,6 @@ export default function QrScanner({confirm}: props) {
         barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
         onBarcodeScanned={scannedData ? undefined : handleBarcodeScanned}
       />
-      {scannedData && (
-        <View style={styles.overlay}>
-          <Text style={styles.result}>{scannedData}</Text>
-          <View style={styles.horiz}>
-            <Button text="Scan again" onClick={() => setScannedData(null)} />
-            <Button text="Confirm code" onClick={() => confirm(scannedData)} />
-          </View>
-        </View>
-      )}
     </View>
   );
 }

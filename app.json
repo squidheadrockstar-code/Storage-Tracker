@@ -35,11 +35,13 @@
       ],
       "expo-font",
       "expo-status-bar",
-      "expo-camera",
-      {
-        "cameraPermission": "Allow Devin's Storage Tracker to acces your camera",
-        "barcodeScannerEnabled": true
-      }
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Devin's Storage Tracker to access your camera",
+          "barcodeScannerEnabled": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

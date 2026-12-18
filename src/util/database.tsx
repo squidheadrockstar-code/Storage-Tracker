@@ -16,7 +16,7 @@ export async function authenticateUser(username: string, password: string) {
 
 export async function boxExists(id: string) {
     const result = await axios.get(BASE_URL + PATH + 'box-exists/' + id);
-    return !!result.data.box_exists
+    return !!result.data.box_exists // box_exists is actually the number of boxes (0 or 1) with the certain id, so i exploited the fact that 1 is true and 0 is false to make it return a boolean
 }
 
 export async function getItemsFromBox(id: string) {
@@ -36,7 +36,6 @@ export async function getBoxesFromUser(id: number) {
 
 export async function getAllUserItems(id: number) {
     try {
-        console.log('calling: ' + BASE_URL + PATH + 'get-all-user-items/' + id)
         const result = await axios.get(BASE_URL + PATH + 'get-all-user-items/' + id)
         return result.data.items
     } catch (error) {
@@ -67,6 +66,5 @@ export async function newItem(boxid: string, name: string) {
 // DELETE: you can only delete items. I'm not cool enough to be able to delete boxes yet
 export async function deleteItem(id: number) {
     const result = await axios.delete(BASE_URL + PATH + 'delete-item/' + id)
-    console.log(result)
     return result
 }
