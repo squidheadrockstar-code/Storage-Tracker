@@ -34,7 +34,6 @@ export async function getItemsFromBox(id: string) {
 }
 
 export async function getUser(name: string, pass: string) {
-    console.log(BASE_URL + PATH + 'get-user/' + name + '/' + pass)
     const result = await axios.get(BASE_URL + PATH + 'get-user/' + name + '/' + pass)
     return {id: result.data.user_id, name: result.data.user_name}
 }
@@ -55,6 +54,11 @@ export async function getAllUserItems(id: number) {
             console.error('Network/Request Error:', error);
           }
     }
+}
+
+export async function getBoxName(id: string) {
+    const result = await axios.get(BASE_URL + PATH + 'get-box-name/' + id)
+    return result.data.box_name
 }
 
 // POST: new user, box, and item

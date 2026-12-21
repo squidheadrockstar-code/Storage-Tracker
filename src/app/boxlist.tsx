@@ -1,14 +1,15 @@
 import Button from "@/components/button";
-import { getItemsFromBox, boxExists, deleteItem } from "@/util/database";
+import { getItemsFromBox, boxExists, deleteItem, getBoxName } from "@/util/database";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext, useEffect, useState } from "react";
-import { Text, View, Modal, StyleSheet, FlatList, Pressable } from "react-native";
+import { View, Modal, StyleSheet, Pressable } from "react-native";
 import RenderItems from "@/components/render_items";
 import QRCode from 'react-native-qrcode-svg';
 import { AuthContext } from "@/util/context";
 import { Ionicons } from '@expo/vector-icons';
 import colors from "@/util/colors";
 import { AppText } from "@/components/text";
+import { printBox } from "@/components/print";
 
 type item = {
     item_name: string,
@@ -19,6 +20,19 @@ type item = {
 export default function boxlist() {
 
     const { boxcode } = useLocalSearchParams<{ boxcode: string }>()
+
+    let boxname = ''
+
+    if (!boxname) {
+        getName(boxcode).then((name) => {
+            boxname = name
+        })
+    }
+
+    async function getName(id: string) {
+        const returnval = await getBoxName(id)
+        return returnval
+    }
 
     const [QRModalVisible, setQRModalVisible] = useState(false)
     const [loading, setLoading] = useState(false)
@@ -91,6 +105,7 @@ export default function boxlist() {
                 </View>
                 <AppText style={styles.modalText}>Box Code: {boxcode}</AppText>
                 <QRCode value={boxcode} size={350} color={colors.lightText} backgroundColor={colors.accent1} />
+                {context?.user ? <Button text={'Print QR code'} onClick={() => printBox({name: boxname, code: boxcode})} /> : null}
             </View>
         </Modal>
         <View style={{height: 200}}>
